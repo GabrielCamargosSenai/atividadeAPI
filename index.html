@@ -1,0 +1,62 @@
+<!-- Black Dog - Led Zepellin -->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busca Banco</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="conteiner">
+        <h1 class="titulo">
+            Buscar Banco
+        </h1>
+        <form id="bancoForm">
+            <div>
+                <label for="codInput">
+                    Código do Banco:   
+                </label>
+                <input type="number" id="codInput" placeholder="Ex: 1">
+            </div>
+
+            <div>
+                <label for="nomeAb">
+                    Nome Abreviado do Banco:
+                </label>
+                <input type="text" id="nomeAb" placeholder="Ex: Bradesco">
+            </div>
+
+            <div>
+                <label for="nomeComp">
+                    Nome Completo do Banco:
+                </label>
+                <input type="text" id="nomeComp" placeholder="Ex: Banco Bradesco S.A">
+            </div>
+
+            <div>
+                <label for="ispb">
+                    ISPB do Banco:
+                </label>
+                <input type="text" id="ispb" placeholder="Ex: 00000000">
+            </div>
+
+            <div id="resultado"></div>
+            <div id="botoes">
+                <button type="submit" id="btnPesquisar">
+                    Buscar
+                </button>
+                <button type="submit" id="btnLimpar">
+                    Limpar
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

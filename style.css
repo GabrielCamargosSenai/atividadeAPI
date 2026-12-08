@@ -1,0 +1,231 @@
+/* South of Heaven - Slayer */
+
+
+/* Tenho preguiça de estilizar, mas gosto de deixar bonito.
+   Dark Fantasy: onde até consultar um banco parece uma missão. */
+
+/* ===== Variáveis ===== */
+:root {
+    --fundo: #100e11;
+    --card: #1c181b;
+    --campo: #272126;
+    --borda: #393039;
+    --borda-forte: #59434b;
+    --texto: #e8dfd2;
+    --texto-suave: #a99b91;
+    --texto-apagado: #756a68;
+    --destaque: #873b49;
+    --destaque-hover: #a34a59;
+    --dourado: #b69a65;
+    --erro: #d46b70;
+    --raio: 9px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== Fundo ===== */
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--texto);
+    background:
+        radial-gradient(ellipse at top, #39232c 0%, transparent 55%),
+        var(--fundo);
+
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+}
+
+/* ===== Card ===== */
+.conteiner {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    background: var(--card);
+    border: 1px solid var(--borda-forte);
+    border-radius: 12px;
+    padding: 40px 36px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
+}
+
+/* Detalhe dourado no topo */
+.conteiner::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 36px;
+    width: 85px;
+    height: 3px;
+    background: var(--dourado);
+    box-shadow: 0 0 12px rgba(182, 154, 101, 0.35);
+}
+
+/* ===== Título ===== */
+.titulo {
+    font-size: 2.1rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--texto);
+    margin-bottom: 34px;
+}
+
+.titulo::before {
+    content: "✦  REGISTROS DO REINO  ✦";
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--dourado);
+    margin-bottom: 13px;
+}
+
+.titulo::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 2px;
+    background: var(--destaque);
+    margin-top: 17px;
+}
+
+/* ===== Formulário ===== */
+#bancoForm {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+#bancoForm > div:not(#botoes):not(#resultado) {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+/* ===== Labels ===== */
+label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+}
+
+/* ===== Inputs ===== */
+input {
+    width: 100%;
+    padding: 14px 15px;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--texto);
+    background: var(--campo);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    outline: none;
+    transition: 0.2s;
+}
+
+input::placeholder {
+    color: var(--texto-apagado);
+    font-style: italic;
+}
+
+input:hover {
+    border-color: var(--borda-forte);
+}
+
+input:focus {
+    border-color: var(--dourado);
+    box-shadow: 0 0 0 3px rgba(182, 154, 101, 0.10);
+    background: #30272d;
+}
+
+/* ===== Código do banco ===== */
+#codInput {
+    font-size: 1.15rem;
+    font-weight: bold;
+    border-left: 3px solid var(--destaque);
+}
+
+/* ===== Resultado ===== */
+#resultado:empty {
+    display: none;
+}
+
+#resultado {
+    font-size: 0.85rem;
+    color: var(--erro);
+    background: rgba(212, 107, 112, 0.08);
+    border: 1px solid rgba(212, 107, 112, 0.25);
+    border-radius: var(--raio);
+    padding: 13px 15px;
+}
+
+/* ===== Botões ===== */
+#botoes {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+    padding-top: 23px;
+    border-top: 1px solid var(--borda);
+}
+
+button {
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 14px 20px;
+    border-radius: var(--raio);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#btnPesquisar {
+    flex: 1;
+    color: #f5e9dc;
+    background: var(--destaque);
+    border: 1px solid var(--destaque);
+}
+
+#btnPesquisar::after {
+    content: " →";
+}
+
+#btnPesquisar:hover {
+    background: var(--destaque-hover);
+    box-shadow: 0 0 18px rgba(135, 59, 73, 0.25);
+}
+
+#btnLimpar {
+    color: var(--texto-suave);
+    background: transparent;
+    border: 1px solid var(--borda-forte);
+}
+
+#btnLimpar:hover {
+    color: var(--texto);
+    background: #30272d;
+    border-color: var(--dourado);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* ===== Celular ===== */
+@media (max-width: 540px) {
+    .conteiner {
+        padding: 32px 22px;
+    }
+
+    .titulo {
+        font-size: 1.75rem;
+    }
+
+    #botoes {
+        flex-direction: column-reverse;
+    }
+}
